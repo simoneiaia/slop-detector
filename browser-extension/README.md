@@ -1,8 +1,8 @@
 # Slop Detector Extension
-Prototipo v0.2 per Chrome e Brave, contributo indipendente al progetto MIT di Paolo Gervasi.
+Prototipo v0.3 per Chrome e Brave, contributo indipendente al progetto MIT di Paolo Gervasi.
 
 ## Installazione
-Scarica questo branch come ZIP, estrailo, apri chrome://extensions oppure brave://extensions, abilita Modalità sviluppatore e carica browser-extension/extension come estensione non pacchettizzata. Fissa l'icona e apri il pannello laterale. Carica il testo della pagina o della selezione, oppure incollalo. Premi Mostra risultato demo. Un URL da solo viene rifiutato: apri la pagina nella scheda e carica il testo. La demo mostra risultati simulati, non effettua analisi reali.
+Scarica questo branch come ZIP, estrailo, apri chrome://extensions oppure brave://extensions, abilita Modalità sviluppatore e carica browser-extension/extension come estensione non pacchettizzata. Fissa l'icona e apri il popup. Per una valutazione lunga, usa Apri nel pannello laterale. Carica il testo della pagina o della selezione, oppure incollalo. Premi Mostra risultato demo. Un URL da solo viene rifiutato: apri la pagina nella scheda e carica il testo. La demo mostra risultati simulati, non effettua analisi reali.
 
 ## Sviluppo
 Node 20+: dalla cartella browser-extension eseguire npm test. Non ci sono dipendenze da installare. Per importare il prompt originale dalla root del fork eseguire node sync-prompt.mjs. Non abilitare l'API live senza autorizzazione del proprietario. Il backend POST /api/evaluate riceve system e message, restituisce content[].text (JSON). Nessuna chiave API nel client. Il prompt originale è incluso; LIVE_API_ENABLED in extension/prompt.js resta false a livello di build. Il pulsante live è disattivato. Lo script di sincronizzazione preserva il blocco.
@@ -14,3 +14,6 @@ L'estrazione è euristica, i feed e le pagine dinamiche possono richiedere selez
 Pannello più compatto, campi facoltativi richiudibili, estrazione testo visibile, titolo e URL della fonte, rifiuto di URL isolati e testi troppo brevi, esempio, svuota, copia del risultato, dettagli di veridicità e originalità, correttivo di utilità e barre dei criteri.
 
 Licenza MIT, copyright 2026 Paolo Gervasi. Fonte: https://github.com/paologervasi/slop-detector.
+
+## Novità v0.3
+Logo SVG dal sorgente originale, adattato alle icone PNG 16/32/48/128 e favicon (font locale di fallback). Popup in sovraimpressione come apertura predefinita; il pannello laterale resta disponibile. Il popup nativo si chiude quando perde il focus. Trasferimento esplicito del testo e risultato al pannello tramite storage di sessione. Il menu contestuale tenta il popup e può usare il pannello laterale; se il browser non lo apre, cliccare subito l'icona per recuperare la selezione. Nessuna richiesta live, nessuna pubblicazione. Demo Brave v0.2 verificata dall'utente; v0.3 da verificare. Uso del logo per presentazione al proprietario, da concordare per distribuzione ufficiale.
