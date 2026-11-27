@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {buildMessage,mockResult,parseResult,KEYS} from '../extension/core.js';import {SYSTEM_PROMPT} from '../extension/prompt.js';
+test('default API disabled',()=>assert.equal(SYSTEM_PROMPT,null));
+test('payload contract',()=>{const m=buildMessage('Hello',[{tipo:'libro',titolo_o_link:'A',nota:''}],'Research','feed');assert.match(m,/CONTENUTO DA VALUTARE:\nHello/);assert.match(m,/"riferimenti"/);assert.match(m,/INTENTO IMMEDIATO: Research/)});
+test('backend limit',()=>assert.throws(()=>buildMessage('x'.repeat(20001),[],'',''),/LIMIT/));
+test('mock bilingual and valid response contract',()=>{for(const l of ['it','en']){const r=mockResult(l,true);assert.equal(r.punteggio_finale,3);assert.equal(r.collegamento.presente,true);assert.ok(KEYS.every(k=>r.criteri[k]));const fence=String.fromCharCode(96).repeat(3);assert.deepEqual(parseResult({content:[{type:'thinking',thinking:'x'},{type:'text',text:fence+'json\n'+JSON.stringify(r)+'\n'+fence}]}),r)}});
+test('reject missing/invalid results',()=>{assert.throws(()=>parseResult({content:[]}),/INVALID/);assert.throws(()=>parseResult({content:[{type:'text',text:'{"punteggio_finale":9}'}]}),/INVALID/)});
